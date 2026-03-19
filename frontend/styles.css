@@ -1,0 +1,144 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #081b2f;
+  color: white;
+}
+
+.container {
+  width: 85%;
+  margin: auto;
+  padding: 30px 0 50px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 8px;
+  font-size: 44px;
+}
+
+.subtitle {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #c7d7ea;
+  font-size: 18px;
+}
+
+.card {
+  background: #132c46;
+  border-radius: 14px;
+  padding: 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+h2 {
+  margin-top: 0;
+  text-align: center;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+select,
+button {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  margin-top: 22px;
+  background: #1f6feb;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #2b7cff;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.result-card {
+  text-align: center;
+}
+
+.result-text {
+  font-size: 28px;
+  font-weight: bold;
+  color: #7fd1ff;
+  margin-top: 12px;
+}
+
+.confidence-text {
+  font-size: 18px;
+  color: #c7d7ea;
+  margin-top: 8px;
+}
+
+.strike-zone-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.strike-zone {
+  display: grid;
+  grid-template-columns: repeat(3, 130px);
+  grid-template-rows: repeat(3, 110px);
+  gap: 8px;
+}
+
+.zone-cell {
+  background: #0f2238;
+  border: 2px solid #274c70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+  border-radius: 8px;
+  font-weight: bold;
+  color: #d9e8f7;
+}
+
+.zone-cell.active {
+  background: #1f6feb;
+  border-color: #7fd1ff;
+  color: white;
+  box-shadow: 0 0 12px rgba(127, 209, 255, 0.7);
+}
+
+#pitchProbChart {
+  min-height: 400px;
+}
+
+@media (max-width: 900px) {
+  .form-grid,
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .strike-zone {
+    grid-template-columns: repeat(3, 95px);
+    grid-template-rows: repeat(3, 85px);
+  }
+}

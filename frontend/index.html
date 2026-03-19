@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PitchVision</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>⚾ PitchVision</h1>
+    <p class="subtitle">MLB Pitch Type and Location Prediction Engine</p>
+
+    <div class="card">
+      <h2>Game Situation Input</h2>
+
+      <div class="form-grid">
+        <div>
+          <label for="balls">Balls</label>
+          <select id="balls">
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="strikes">Strikes</label>
+          <select id="strikes">
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="outs">Outs</label>
+          <select id="outs">
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="inning">Inning</label>
+          <select id="inning">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4" selected>4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="stand">Batter Stance</label>
+          <select id="stand">
+            <option value="L">L</option>
+            <option value="R" selected>R</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="throws">Pitcher Throws</label>
+          <select id="throws">
+            <option value="L">L</option>
+            <option value="R" selected>R</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="predictBtn">Predict Next Pitch</button>
+    </div>
+
+    <div class="results-grid">
+      <div class="card result-card">
+        <h2>Predicted Pitch Type</h2>
+        <p id="pitchResult" class="result-text">—</p>
+        <p id="pitchConfidence" class="confidence-text">Confidence: —</p>
+      </div>
+
+      <div class="card result-card">
+        <h2>Predicted Location Zone</h2>
+        <p id="zoneResult" class="result-text">—</p>
+        <p id="zoneConfidence" class="confidence-text">Confidence: —</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Strike Zone View</h2>
+      <div class="strike-zone-wrapper">
+        <div class="strike-zone" id="strikeZone">
+          <div class="zone-cell" data-zone="high_inside">High Inside</div>
+          <div class="zone-cell" data-zone="high_middle">High Middle</div>
+          <div class="zone-cell" data-zone="high_away">High Away</div>
+
+          <div class="zone-cell" data-zone="middle_inside">Middle Inside</div>
+          <div class="zone-cell" data-zone="middle_middle">Middle Middle</div>
+          <div class="zone-cell" data-zone="middle_away">Middle Away</div>
+
+          <div class="zone-cell" data-zone="low_inside">Low Inside</div>
+          <div class="zone-cell" data-zone="low_middle">Low Middle</div>
+          <div class="zone-cell" data-zone="low_away">Low Away</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Pitch Type Probability Chart</h2>
+      <div id="pitchProbChart"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
